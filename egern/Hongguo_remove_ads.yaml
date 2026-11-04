@@ -1,0 +1,53 @@
+name: 红果短剧去广告
+description: 红果短剧去广告
+icon: https://iili.io/nRYapHP.md.png
+
+rules:
+  # 红果核心广告拦截
+  - domain_suffix:
+      match: hongguoapp.com
+      policy: REJECT
+  - domain_suffix:
+      match: hongguosdk.com
+      policy: REJECT
+  - domain_suffix:
+      match: pangolin-sdk-toutiao.com
+      policy: REJECT
+  - domain_suffix:
+      match: pglstatp-toutiao.com
+      policy: REJECT
+  - domain_keyword:
+      match: ad-union-sdk
+      policy: REJECT
+  - domain_keyword:
+      match: be-pack
+      policy: REJECT
+  - domain_keyword:
+      match: hongguo.ad
+      policy: REJECT
+  # 字节系广告兜底
+  - domain_suffix:
+      match: ad.pangle.cn
+      policy: REJECT
+  - domain_suffix:
+      match: ad.pangolin.cn
+      policy: REJECT
+  - domain_suffix:
+      match: zijieapi.com
+      policy: REJECT
+  - domain_keyword:
+      match: tnc.snssdk
+      policy: REJECT
+  # 红果内容直连
+  - domain_suffix:
+      match: hongguo.com
+      policy: DIRECT
+  - domain_suffix:
+      match: hongguo.douyin.com
+      policy: DIRECT
+  - domain_suffix:
+      match: byteimg.com
+      policy: DIRECT
+  - domain_suffix:
+      match: pstatp.com
+      policy: DIRECT
