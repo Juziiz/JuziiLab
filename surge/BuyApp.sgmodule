@@ -1,0 +1,20 @@
+#!name=BuyApp
+#!desc=BuyApp 内购解锁：拦截 iTunes 凭证验证与 RevenueCat 请求
+#!icon=https://www.apple.com/v/app-store/c/images/overview/icon_appstore__ev0z770zyxoy_large_2x.png
+#!arguments=itunes:#iTunes内购, revenuecat:baby已通杀! 艺术已成
+#!arguments-desc=iTunes内购：默认关闭（# 开头），去掉 # 开启 iTunes 凭证验证脚本。\nReve解锁说明：仅作说明，无实际用途。
+
+[URL Rewrite]
+^https:\/\/api\.revenuecat\.com\/.+\/(?:receipts|subscribers\/[^/]+(?:\/attributes)?)$ https://reven.lovebabyforever.workers.dev header
+^https:\/\/api\.revenuecat\.com\/.+\/(?:receipts|subscribers\/[^/]+(?:\/attributes)?)$ https://reven.lovebabyforever.workers.dev header
+^https:\/\/api\.rc-backup\.com\/.+\/(?:receipts|subscribers\/[^/]+(?:\/attributes)?)$ https://reven.lovebabyforever.workers.dev header
+^https:\/\/rc\.visionarytech\.ltd\/.+\/(?:receipts|subscribers\/[^/]+(?:\/attributes)?)$ https://reven.lovebabyforever.workers.dev header
+^https:\/\/revenue\.cuto\.app\/.+\/(?:receipts|subscribers\/[^/]+(?:\/attributes)?)$ https://reven.lovebabyforever.workers.dev header
+
+[Script]
+{{{itunes}}} = type=http-response, pattern=^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt, script-path=https://he2o.vercel.app/Resource/Script/byapp.js, requires-body=true, timeout=60
+#{{{revenuecat}}}_请求 = type=http-request, pattern=^https:\/\/(api\.revenuecat\.com|api\.rc-backup\.com)\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://he2o.vercel.app/Resource/Script/byapp.js, requires-body=true, timeout=60
+#{{{revenuecat}}}_响应 = type=http-response, pattern=^https:\/\/(api\.revenuecat\.com|api\.rc-backup\.com)\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://he2o.vercel.app/Resource/Script/byapp.js, requires-body=true, timeout=60
+
+[MITM]
+hostname = buy.itunes.apple.com, api.revenuecat.com, api.rc-backup.com
