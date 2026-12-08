@@ -5,7 +5,7 @@ icon: https://upicon.iknn.eu.org/admin/pingme1_1779180397938.jpeg
 compat_arguments:
   cron_time: '50 */2 * * *'
   settle_time: '50 23 * * *'
-  capture_disabled: false
+  capture_disabled: true
   policy: PROXY
 
 compat_arguments_schema:
@@ -19,8 +19,8 @@ compat_arguments_schema:
     default_value: '50 23 * * *'
   capture_disabled:
     name: 捕获凭据
-    description: 只管捕获凭据，不管签到。false 为开启捕获（默认），true 为关闭捕获。关闭后打开 PingMe 不再抓取账号，已存账号仍可定时签到。
-    default_value: "false"
+    description: 只管捕获凭据，不管签到。true 为关闭捕获（默认），false 为开启捕获。关闭后打开 PingMe 不再抓取账号，已存账号仍可定时签到。
+    default_value: "true"
     options:
       - "false"
       - "true"
