@@ -1,0 +1,82 @@
+name: PingMe 自动助手
+description: 自动抓取 PingMe 账号凭据，按定时执行签到与视频奖励，到结算时间推送当日汇总。
+icon: https://upicon.iknn.eu.org/admin/pingme1_1779180397938.jpeg
+
+compat_arguments:
+  cron_time: '50 */2 * * *'
+  settle_time: '50 23 * * *'
+  capture_disabled: false
+  policy: PROXY
+
+compat_arguments_schema:
+  cron_time:
+    name: 签到定时
+    description: 定时签到任务的执行时间，五段 cron（分 时 日 月 周），默认每两小时第 50 分执行。
+    default_value: '50 */2 * * *'
+  settle_time:
+    name: 夜间汇总定时
+    description: 夜间兜底定时，默认每天 23:50 触发一次，用来补发当日汇总。签到仍按签到定时执行。
+    default_value: '50 23 * * *'
+  capture_disabled:
+    name: 捕获凭据
+    description: 只管捕获凭据，不管签到。false 为开启捕获（默认），true 为关闭捕获。关闭后打开 PingMe 不再抓取账号，已存账号仍可定时签到。
+    default_value: "false"
+    options:
+      - "false"
+      - "true"
+  policy:
+    name: 策略
+    description: api.pingmeapp.net 的流量策略组，决定抓取与签到请求走哪条线路。
+    default_value: PROXY
+    options:
+      - PROXY
+      - DIRECT
+      - 手动选择
+      - 自动选择
+      - 故障转移
+      - 负载均衡
+
+rules:
+  - domain_suffix:
+      match: api.pingmeapp.net
+      policy: '{{{policy}}}'
+
+scriptings:
+  - http_request:
+      name: PingMe获取Cookie
+      match: '^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn)'
+      script_url: https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-getcookie.js
+      body_required: true
+      max_size: 1048576
+      timeout: 15
+      update_interval: 86400
+      disabled: {{{capture_disabled}}}
+  - http_request:
+      name: PingMe解锁登录
+      match: '^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp)'
+      script_url: https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-unlock.js
+      body_required: true
+      max_size: 1048576
+      timeout: 20
+      update_interval: 86400
+  - schedule:
+      name: PingMe签到
+      cron: '{{{cron_time}}}'
+      script_url: https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js
+      timeout: 600
+      update_interval: 86400
+  - schedule:
+      name: PingMe夜间汇总
+      cron: '{{{settle_time}}}'
+      script_url: https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js
+      timeout: 600
+      update_interval: 86400
+  - generic:
+      name: PingMe清空账号
+      script_url: https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-clean.js
+      timeout: 10
+      update_interval: 86400
+
+mitm:
+  hostnames:
+    - api.pingmeapp.net
