@@ -45,7 +45,7 @@ scriptings:
   - http_request:
       name: PingMe获取Cookie
       match: '^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn)'
-      script_url: https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-getcookie.js
+      script_url: https://raw.githubusercontent.com/Juziiz/JuziiLab/main/egern/pingme-getcookie-debug.js
       body_required: true
       max_size: 1048576
       timeout: 15
