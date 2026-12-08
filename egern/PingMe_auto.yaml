@@ -5,7 +5,6 @@ icon: https://upicon.iknn.eu.org/admin/pingme1_1779180397938.jpeg
 compat_arguments:
   cron_time: '50 */2 * * *'
   settle_time: '50 23 * * *'
-  capture_disabled: true
   policy: PROXY
 
 compat_arguments_schema:
@@ -17,13 +16,6 @@ compat_arguments_schema:
     name: 夜间汇总定时
     description: 夜间兜底定时，默认每天 23:50 触发一次，用来补发当日汇总。签到仍按签到定时执行。
     default_value: '50 23 * * *'
-  capture_disabled:
-    name: 捕获凭据
-    description: 只管捕获凭据，不管签到。true 为关闭捕获（默认），false 为开启捕获。关闭后打开 PingMe 不再抓取账号，已存账号仍可定时签到。
-    default_value: "true"
-    options:
-      - "false"
-      - "true"
   policy:
     name: 策略
     description: api.pingmeapp.net 的流量策略组，决定抓取与签到请求走哪条线路。
@@ -36,6 +28,17 @@ compat_arguments_schema:
       - 故障转移
       - 负载均衡
 
+env:
+  PINGME_CAPTURE: 'true'
+env_schema:
+  PINGME_CAPTURE:
+    name: 捕获凭据
+    description: 关闭后不再抓取签到参数（默认开启 true）。只管捕获，不管签到。
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+
 rules:
   - domain_suffix:
       match: api.pingmeapp.net
@@ -44,13 +47,10 @@ rules:
 scriptings:
   - http_request:
       name: PingMe获取Cookie
-      match: '^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn)'
-      script_url: https://raw.githubusercontent.com/Juziiz/JuziiLab/main/egern/pingme-getcookie-debug.js
-      body_required: true
-      max_size: 1048576
-      timeout: 15
-      update_interval: 86400
-      disabled: {{{capture_disabled}}}
+      match: '^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus'
+      script_url: https://raw.githubusercontent.com/Juziiz/JuziiLab/main/egern/pingme-capture-egern.js
+      timeout: 60
+      update_interval: 3600
   - http_request:
       name: PingMe解锁登录
       match: '^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp)'
