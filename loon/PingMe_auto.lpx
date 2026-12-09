@@ -1,0 +1,32 @@
+#!name=PingMe 自动助手
+#!desc=自动抓取 PingMe 账号凭据，按定时执行签到与视频奖励，到结算时间推送当日汇总。
+#!author=6otho
+#!icon=https://upicon.iknn.eu.org/admin/pingme1_1779180397938.jpeg
+#!homepage=https://github.com/Juziiz/JuziiLab
+#!system=iOS iPadOS
+
+#!arguments-desc=定时签到任务的执行时间，默认每两小时第 50 分执行。\n\n夜间兜底定时，默认每天 23:50 触发一次，用来补发当日汇总。\n\n结算时间、指定邮箱、删除指令或结算关键词，默认 23:50。\n\n关闭后不再抓取签到参数，只管捕获，不管签到。
+
+[Argument]
+CRON_TIME=input,"50 */2 * * *",tag=签到定时, desc=定时签到任务的执行时间，默认每两小时第 50 分执行。
+SETTLE_TIME=input,"50 23 * * *",tag=夜间汇总定时, desc=夜间兜底定时，默认每天 23:50 触发一次，用来补发当日汇总。
+TASK_ARG=input,"23:50",tag=任务参数, desc=结算时间、指定邮箱、删除指令或结算关键词，默认 23:50。
+CAPTURE=switch,"true","false",tag=捕获凭据, desc=关闭后不再抓取签到参数，只管捕获，不管签到。
+TIMEOUT=input,60,tag=脚本执行超时时间, desc=默认 60 秒。
+
+[Rule]
+DOMAIN-SUFFIX,api.pingmeapp.net,Proxy
+
+[Script]
+http-request ^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn) script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-getcookie.js, requires-body=true, timeout=15, enable={CAPTURE}, tag=PingMe获取Cookie
+
+http-request ^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp) script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-unlock.js, requires-body=true, timeout=20, tag=PingMe解锁登录
+
+cron {CRON_TIME} script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js, timeout={TIMEOUT}, tag=PingMe签到, argument=[{TASK_ARG}]
+
+cron {SETTLE_TIME} script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js, timeout={TIMEOUT}, tag=PingMe夜间汇总, argument=[{TASK_ARG}]
+
+generic script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-clean.js, tag=PingMe清空账号, timeout=10
+
+[MITM]
+hostname = api.pingmeapp.net
