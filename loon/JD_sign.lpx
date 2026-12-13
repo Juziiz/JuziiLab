@@ -8,7 +8,7 @@
 [Argument]
 CRON_TIME=input,"5 0 * * *",tag=签到定时, desc=定时签到任务的执行时间，默认每天 00:05 执行。
 CAPTURE=switch,"true","false",tag=获取Cookie, desc=关闭后不再获取 Cookie，只管捕获，不管签到。
-TIMEOUT=input,60,tag=脚本执行超时时间, desc=默认 60 秒。
+TIMEOUT=input,180,tag=脚本执行超时时间, desc=默认 180 秒，被限流时会自动等待重试。
 
 [Script]
 http-request ^https?:\/\/api\.m\.jd\.com\/ script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/loon/jd-sign-capture.js, requires-body=false, timeout=15, enable={CAPTURE}, tag=京东获取Cookie
