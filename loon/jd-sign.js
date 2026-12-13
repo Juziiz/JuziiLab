@@ -50,7 +50,8 @@ function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 async function signOne(account) {
   const pin = account.pin || "未知账号";
   const body = { flag: "cp_sign", version: 2, channel: "签到领京豆" };
-  await api(account.cookie, "signBeanIndex", body);
+  const idx = await api(account.cookie, "signBeanIndex", body);
+  console.log("【" + pin + "】signBeanIndex: " + JSON.stringify(idx).slice(0, 300));
   await sleep(800 + Math.random() * 1200);
   let act = await api(account.cookie, "signBeanAct", body);
   for (let i = 0; i < 3; i++) {
