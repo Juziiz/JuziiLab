@@ -1,5 +1,6 @@
 #!name=京东签到
 #!desc=自动获取京东 Cookie，每天定时签到领京豆，支持多账号。
+#!icon=https://raw.githubusercontent.com/Orz-3/mini/master/Color/jd.png
 #!homepage=https://github.com/Juziiz/JuziiLab
 #!system=iOS iPadOS
 
