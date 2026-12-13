@@ -1,0 +1,19 @@
+#!name=京东签到
+#!desc=自动获取京东 Cookie，每天定时签到领京豆，支持多账号。
+#!homepage=https://github.com/Juziiz/JuziiLab
+#!system=iOS iPadOS
+
+#!arguments-desc=签到定时默认每天 00:05 执行。\n\n捕获开关只管获取 Cookie，获取成功后可关闭，不影响定时签到。
+
+[Argument]
+CRON_TIME=input,"5 0 * * *",tag=签到定时, desc=定时签到任务的执行时间，默认每天 00:05 执行。
+CAPTURE=switch,"true","false",tag=获取Cookie, desc=关闭后不再获取 Cookie，只管捕获，不管签到。
+TIMEOUT=input,60,tag=脚本执行超时时间, desc=默认 60 秒。
+
+[Script]
+http-request ^https?:\/\/api\.m\.jd\.com\/ script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/loon/jd-sign-capture.js, requires-body=false, timeout=15, enable={CAPTURE}, tag=京东获取Cookie
+
+cron {CRON_TIME} script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/loon/jd-sign.js, timeout={TIMEOUT}, tag=京东签到
+
+[MITM]
+hostname = api.m.jd.com
