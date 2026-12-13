@@ -52,7 +52,16 @@ async function signOne(account) {
   const body = { flag: "cp_sign", version: 2, channel: "签到领京豆" };
   await api(account.cookie, "signBeanIndex", body);
   await sleep(800 + Math.random() * 1200);
-  const act = await api(account.cookie, "signBeanAct", body);
+  let act = await api(account.cookie, "signBeanAct", body);
+  for (let i = 0; i < 3; i++) {
+    const msg = act.errorMessage || act.message || "";
+    const throttled = ["S109", "VH304", "TI120"].includes(String(act.errorCode || "")) || /人数较多|火爆|稍晚再来/.test(msg);
+    if (!throttled) break;
+    const wait = 20000 + Math.random() * 20000;
+    console.log("【" + pin + "】被限流（" + (act.errorCode || msg) + "），" + Math.round(wait / 1000) + " 秒后重试");
+    await sleep(wait);
+    act = await api(account.cookie, "signBeanAct", body);
+  }
   if (act.error) return "【" + pin + "】签到失败：" + act.error;
   const errMsg = act.errorMessage || act.message || "";
   if (act.success || act.code === "0" || act.code === 0) {
