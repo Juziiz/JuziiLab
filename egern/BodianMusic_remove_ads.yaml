@@ -38,23 +38,18 @@ body_rewrites:
   - response_jq:
       match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene
       filter: '.data.showShopEntry=false | .data.idolTabShow=true | .'
-      disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - response_jq:
       match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index
       filter: '.data.moduleList |= (if type=="array" then map(select(.type != 8 and .type != 5 and .type != 1 and .type != 9 and .type != 6 and .type != 4)) else . end)'
-      disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - response_jq:
       match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/resource\/recommend\?
       filter: 'if .data.resourceList then .data.resourceList |= map(del(.resource)) else . end'
-      disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - response_jq:
       match: ^https:\/\/bd-api\.kuwo\.cn\/api\/comments\/v3\/topInfo
       filter: 'if .data then del(.data.putao) else . end'
-      disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - response_jq:
       match: ^https:\/\/bd-api\.kuwo\.cn\/api\/voice\/room\/v2\/sidebar
       filter: '.data = {}'
-      disabled: {{{ENABLE_ADBLOCK}} == "false"}
 
 map_locals:
   # 移除开屏广告
@@ -63,13 +58,11 @@ map_locals:
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/(play|service|advert)\/advert\/
     status_code: 200
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
 
   # 移除悬浮广告
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/popup\/
@@ -77,13 +70,11 @@ map_locals:
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/invitation\/assist\/popup\?
     status_code: 200
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
 
   # 移除横幅推广
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/banner\/
@@ -91,13 +82,11 @@ map_locals:
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/module\?.*&moduleId=6
     status_code: 200
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
 
   # 移除会员角标
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/lowPriceText\?
@@ -105,19 +94,16 @@ map_locals:
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/vipEnter\?
     status_code: 200
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/ucenter\/vip\/give\/config\?
     status_code: 200
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
 
   # 移除搜索框热词
   - match: ^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word
@@ -125,16 +111,14 @@ map_locals:
     headers:
       Content-Type: application/json
     body: "{}"
-    disabled: {{{ENABLE_ADBLOCK}} == "false"}
 
 scriptings:
   - http_response:
-      name: 波点音乐-会员解锁
+      name: 波点音乐
       match: ^https?:\/\/(?:(?:bd-api|h5app|bodianyin|ab-bodian)\.kuwo\.cn\/(?:api\/(?:ucenter\/users\/(?:pub|login)|play\/(?:music\/v2\/(?:audioUrl|checkRight)|advert\/info)|service\/(?:music\/(?:info|download\/(?:info|config))|home\/module|global\/config\/(?:scene|vipEnter)|banner\/positions|advert\/config)|search\/topic\/word\/list|pay\/(?:vip\/(?:invitation\/(?:assist\/popup|swell)|lowPriceText)|sp\/actVip|audition\/url)|advert\/free\/config|popup\/start\/info|abtest\/ui\/info|rec\/feed)|abtest\/ui\/info)|us\.l\.qq\.com\/exapp|xs\.gdt\.qq\.com\/style_factory\/template_list)
       script_url: https://resource.wuyra.com/Script/BodianMusic/BodianMusic.js
       body_required: true
       timeout: 60
-      disabled: {{{ENABLE_UNLOCK}} == "false"}
 
 mitm:
   hostnames:
