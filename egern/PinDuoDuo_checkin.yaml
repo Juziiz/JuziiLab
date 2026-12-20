@@ -1,0 +1,32 @@
+name: 拼多多打卡
+description: 打开拼多多百亿补贴会员页自动获取登录凭证，每天 08:18 自动打卡领积分，抽奖日跳过不自动抽奖。
+icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
+
+rules:
+  - domain:
+      match: m.pinduoduo.net
+      policy: DIRECT
+  - domain:
+      match: api.pinduoduo.com
+      policy: DIRECT
+  - domain:
+      match: mobile.yangkeduo.com
+      policy: DIRECT
+
+scriptings:
+  - http_request:
+      name: 拼多多获取CK
+      match: '^https:\/\/(m\.pinduoduo\.net\/|api\.pinduoduo\.com\/api\/|mobile\.yangkeduo\.com\/)'
+      script_url: https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/pdddk.js
+      timeout: 15
+  - schedule:
+      name: 拼多多打卡
+      cron: '18 8 * * *'
+      script_url: https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/pdddk.js
+      timeout: 60
+
+mitm:
+  hostnames:
+    - m.pinduoduo.net
+    - api.pinduoduo.com
+    - mobile.yangkeduo.com
