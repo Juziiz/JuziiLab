@@ -413,9 +413,18 @@ function pddToday() {
 
 const pddIsRequest = typeof $request !== "undefined" && $request !== null;
 
+// 获取CK开关：Surge 模块参数 argument=CAPTURE=true/false；无参数（Loon/Egern 由模块层开关控制）默认开启。关只停捕获，不影响定时打卡。
+function pddCaptureEnabled() {
+    if (typeof $argument === "undefined" || $argument === null || $argument === "") return true;
+    const m = String($argument).match(/CAPTURE\s*=\s*([^&]+)/i);
+    if (!m) return true;
+    const v = m[1].trim().replace(/^["']|["']$/g, "").toLowerCase();
+    return !(v === "false" || v === "0" || v === "off" || v === "#");
+}
+
 if (pddIsRequest) {
     try {
-        pddCaptureRequest($request);
+        if (pddCaptureEnabled()) pddCaptureRequest($request);
     } catch (e) {
         pddLog("hook 异常：" + pddError(e));
     }
