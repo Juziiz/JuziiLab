@@ -4,6 +4,7 @@ icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/
 
 compat_arguments:
   capture_disabled: false
+  cron_time: '18 8 * * *'
 
 compat_arguments_schema:
   capture_disabled:
@@ -13,6 +14,10 @@ compat_arguments_schema:
     options:
       - "false"
       - "true"
+  cron_time:
+    name: 打卡定时
+    description: 定时打卡任务的执行时间，默认每天 08:18 执行（分 时 日 月 周），可改成其他 cron 表达式。
+    default_value: "18 8 * * *"
 
 rules:
   - domain:
@@ -34,7 +39,7 @@ scriptings:
       disabled: {{{capture_disabled}}}
   - schedule:
       name: 拼多多打卡
-      cron: '18 8 * * *'
+      cron: '{{{cron_time}}}'
       script_url: https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/pdddk.js
       timeout: 60
 
