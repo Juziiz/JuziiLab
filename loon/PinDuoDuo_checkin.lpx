@@ -1,0 +1,24 @@
+#!name=拼多多打卡
+#!desc=打开拼多多百亿补贴会员页自动获取登录凭证，每天定时打卡领积分，抽奖日跳过不自动抽奖。
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
+#!homepage=https://github.com/Juziiz/JuziiLab
+#!system=iOS iPadOS
+
+#!arguments-desc=打卡定时默认每天 08:18 执行。\n\n捕获开关只管获取登录凭证，获取成功后可关闭，不影响定时打卡。
+
+[Argument]
+CRON_TIME=input,"18 8 * * *",tag=打卡定时, desc=定时打卡任务的执行时间，默认每天 08:18 执行。
+CAPTURE=switch,"true","false",tag=获取CK, desc=关闭后不再获取登录凭证，只管捕获，不管打卡。
+
+[Rule]
+DOMAIN,m.pinduoduo.net,DIRECT
+DOMAIN,api.pinduoduo.com,DIRECT
+DOMAIN,mobile.yangkeduo.com,DIRECT
+
+[Script]
+http-request ^https:\/\/(m\.pinduoduo\.net\/|api\.pinduoduo\.com\/api\/|mobile\.yangkeduo\.com\/) script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/pdddk.js, requires-body=false, timeout=15, enable={CAPTURE}, tag=拼多多获取CK, img-url=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
+
+cron {CRON_TIME} script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/pdddk.js, timeout=60, tag=拼多多打卡, img-url=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
