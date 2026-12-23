@@ -1,6 +1,6 @@
 // 拼多多百亿补贴打卡：打开拼多多百亿补贴会员页自动获取登录凭证，每天定时打卡领积分，抽奖日跳过不自动抽奖。
 // Surge / Loon / Egern 兼容层（原脚本为 Quantumult X API）
-if (typeof $prefs === "undefined") {
+if (typeof $persistentStore !== "undefined") {
   var $prefs = {
     valueForKey: function (k) { return $persistentStore.read(k); },
     setValueForKey: function (v, k) { return $persistentStore.write(v, k); }
@@ -9,7 +9,7 @@ if (typeof $prefs === "undefined") {
 if (typeof $persistentStore !== "undefined" && typeof $notification !== "undefined") {
   var $notify = function (t, s, b) { $notification.post(t, s || "", b || ""); };
 }
-if (typeof $task === "undefined") {
+if (typeof $httpClient !== "undefined") {
   var $task = {
     fetch: function (opts) {
       return new Promise(function (resolve, reject) {
