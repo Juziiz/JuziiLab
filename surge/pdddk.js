@@ -6,7 +6,7 @@ if (typeof $prefs === "undefined") {
     setValueForKey: function (v, k) { return $persistentStore.write(v, k); }
   };
 }
-if (typeof $notify === "undefined") {
+if (typeof $persistentStore !== "undefined" && typeof $notification !== "undefined") {
   var $notify = function (t, s, b) { $notification.post(t, s || "", b || ""); };
 }
 if (typeof $task === "undefined") {
