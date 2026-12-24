@@ -1,7 +1,3 @@
 # Muse
 host-suffix, muse.ai, proxy
 host-suffix, meta.ai, proxy
-host-suffix, meta.com, proxy
-host-suffix, facebook.com, proxy
-host-suffix, fbcdn.net, proxy
-host-suffix, instagram.com, proxy
