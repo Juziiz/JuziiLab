@@ -1,0 +1,117 @@
+name: 网易云音乐去广告
+desc: 过滤网易云音乐广告，并允许自定义界面。
+author: Keywos, RuCu6, wish, anyehttp
+homepage: https://github.com/Juziiz/JuziiLab
+icon: https://raw.githubusercontent.com/Juziiz/JuziiLab/main/deps/raw.githubusercontent.com/Juziiz/JuziiLab/main/deps/resource.wuyra.com/Icon/App_icon/120px/NetEaseCloudMusic.png
+category: 去广告
+arguments-version: 1
+arguments:
+  MY:
+    type: switch
+    title: '[隐藏底栏]漫游标签'
+    default: false
+  DT:
+    type: switch
+    title: '[隐藏底部]笔记标签'
+    default: false
+  FX:
+    type: switch
+    title: '[隐藏底部]发现标签'
+    default: false
+  PRGG:
+    type: switch
+    title: '[隐藏首页]问候语'
+    default: false
+  PRRK:
+    type: switch
+    title: '[隐藏首页]排行榜'
+    default: false
+  PRDRD:
+    type: switch
+    title: '[隐藏首页]每日推荐'
+    default: false
+  PRSCVPT:
+    type: switch
+    title: '[隐藏首页]推荐歌单'
+    default: false
+  PRST:
+    type: switch
+    title: '[隐藏首页]最近常听'
+    default: false
+  PRRR:
+    type: switch
+    title: '[隐藏首页]雷达歌单'
+    default: false
+  HMPR:
+    type: switch
+    title: '[隐藏首页]音乐合伙人'
+    default: false
+  PRMST:
+    type: switch
+    title: '[隐藏首页]推荐专属歌单'
+    default: false
+  PRCN:
+    type: switch
+    title: '[隐藏首页]你的专属歌单'
+    default: false
+rules:
+- DOMAIN,iadmat.nosdn.127.net,REJECT
+- DOMAIN,iadmatapk.nosdn.127.net,REJECT
+- DOMAIN,iadmusicmat.music.126.net,REJECT
+- DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+- DOMAIN,ipv4.music.163.com,REJECT
+- DOMAIN,ipv6.music.163.com,REJECT
+http:
+  mitm:
+  - interface*.music.163.com
+  url-rewrite:
+  - ^https?:\/\/interface\d?\.music\.163\.com\/e?api\/(ocpc\/)?ad\/ - reject-200
+  - ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:delivery\/(batch-)?deliver|moment\/tab\/info\/|side-bar\/mini-program\/music-service\/account|yunbei\/account\/entrance\/) - reject-dict
+  - ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:community\/friends\/fans-group\/artist\/group\/|mine\/applet\/redpoint|music\/songshare\/text\/recommend\/|resniche\/position\/play\/new\/|resniche\/tspopup\/show|resource\/comments?\/musiciansaid\/|user\/sub\/artist) - reject-dict
+  - ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:ios\/version|mlivestream\/entrance\/playpage\/|link\/position\/show\/strategy|link\/scene\/show\/resource|v1\/content\/exposure\/comment\/banner\/) - reject-dict
+  - ^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/search\/default - reject-200
+  - ^https?:\/\/interface\d?\.music\.163\.com\/w?eapi\/(?:activity\/bonus\/playpage\/time\/query|resource-exposure\/|search\/(?:chart\/|rcmd\/keyword\/|specialkeyword\/)) - reject-dict
+  - ^https:\/\/interface\d\.music\.163\.com\/eapi\/my\/podcast\/tab\/recommend - reject-dict
+  script:
+  - match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:batch|v2\/resource\/comment\/floor\/get)
+    name: NetEaseCloudMusic.removeAds
+    type: response
+    require-body: true
+    binary-mode: true
+    timeout: 20
+  - match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:homepage\/block\/page|link\/page\/rcmd\/(?:block\/resource\/multi\/refresh|resource\/show))
+    name: NetEaseCloudMusic.removeAds
+    type: response
+    require-body: true
+    binary-mode: true
+    timeout: 20
+    argument: '[${args.PRGG|json},${args.PRRK|json},${args.PRDRD|json},${args.PRSCVPT|json},${args.PRST|json},${args.PRRR|json},${args.HMPR|json},${args.PRMST|json},${args.PRCN|json}]'
+  - match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/link\/home\/framework\/tab
+    name: NetEaseCloudMusic.removeAds
+    type: response
+    require-body: true
+    binary-mode: true
+    timeout: 20
+    argument: '[${args.MY|json},${args.DT|json},${args.FX|json}]'
+  - match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/link\/page\/discovery\/resource\/show
+    name: NetEaseCloudMusic.removeAds
+    type: response
+    require-body: true
+    binary-mode: true
+    timeout: 20
+  - match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/link\/position\/show\/resource
+    name: NetEaseCloudMusic.removeAds
+    type: response
+    require-body: true
+    binary-mode: true
+    timeout: 20
+  - match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/user\/follow\/users\/mixed\/get
+    name: NetEaseCloudMusic.removeAds
+    type: response
+    require-body: true
+    binary-mode: true
+    timeout: 20
+script-providers:
+  NetEaseCloudMusic.removeAds:
+    url: https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js
+    interval: 86400
