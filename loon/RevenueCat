@@ -1,26 +1,20 @@
 #!name=RevenueCat
-#!desc=RevenueCat 系列会员订阅解锁合集，支持按作者脚本分流开关，需 MitM。
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/RevenueCat.png
-#!date=2026-12-04
-#!version=2.0.2
+#!desc=Revenuecat解锁合集。
+#!author=chxm1023[https://github.com/chxm1023]
+#!tag=解锁
+#!system=iOS iPadOS
+#!system_version=15
+#!loon_version=3.5.1(983)
+#!homepage=https://kelvinlab.wuyra.com
+#!icon=https://resource.wuyra.com/Icon/App_icon/120px/RevenueCat.png
+#!date=2026-11-17 00:09:49
 
 [Argument]
-RevenueCat_chxm1023 = switch,false,tag=RevenueCat-chxm1023,desc=开关：按作者分包，开启后对 chxm1023 提供的目标 App 生效。若某 App 崩溃或报错，先关闭此项排除。默认关闭。
-RevenueCat_Guding88 = switch,false,tag=RevenueCat-Guding88,desc=开关：按作者分包，开启后对 Guding88 提供的目标 App 生效。若某 App 崩溃或报错，先关闭此项排除。默认关闭。
+启用 = switch,true,tag=[启用]RevenueCat解锁,desc=关闭开关将不对此选项生效
 
 [Script]
-# Reheji (chxm1023)
-http-response ^https://api\.(revenuecat|rc-backup)\.com/.+/(receipts$|subscribers/?(.*?)*$) script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/Reheji.js, requires-body=true, timeout=10, tag=Reheji, enable={RevenueCat_chxm1023}
-http-request ^https://api\.(revenuecat|rc-backup)\.com/.+/(receipts$|subscribers/?(.*?)*$) script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/Reheji.js, timeout=10, tag=Reheji, enable={RevenueCat_chxm1023}
-
-# APPheji_Revenuecat (Guding88)
-http-response ^https?://api\.(revenuecat|rc-backup)\.com/v1/(subscribers/[^/]+$|receipts$) script-path=https://raw.githubusercontent.com/Guding88/Script/main/APPheji_Revenuecat.js, requires-body=true, timeout=10, tag=APPheji_Revenuecat, enable={RevenueCat_Guding88}
-http-request ^https?://api\.(revenuecat|rc-backup)\.com/v1/(subscribers/[^/]+$|receipts$) script-path=https://raw.githubusercontent.com/Guding88/Script/main/APPheji_Revenuecat.js, timeout=10, tag=APPheji_Revenuecat, enable={RevenueCat_Guding88}
-
-# deleteHeader（常开）
-http-request ^https://api\.(revenuecat|rc-backup)\.com/.+/(receipts$|subscribers/?(.*?)*$) script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/deleteHeader.js, timeout=10, tag=deleteHeader
+response if ${url} ~= /^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/?(.*?)*$)/i && ${启用} == true then script("https://resource.wuyra.com/Script/Revenuecat/Revenuecat.js") with tag="RevenueCat合集", timeout=60, requires_body=true
+request if ${url} ~= /^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/?(.*?)*$)/i && ${启用} == true then script("https://resource.wuyra.com/Script/Revenuecat/Revenuecat.js") with tag="RevenueCat合集", timeout=60, requires_body=true
 
 [MITM]
-hostname = api.revenuecat.com, api.rc-backup.com, api.lianjiu.fun
+hostname=api.revenuecat.com, api.rc-backup.com
