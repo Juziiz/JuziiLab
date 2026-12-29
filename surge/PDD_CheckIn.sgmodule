@@ -6,11 +6,11 @@
 #!arguments-desc=获取CK：开启后打开拼多多时自动抓取并保存登录凭证，须保持开启靠它自动刷新 CK，关掉 CK 很快失效（true 开 / false 关）\n自动签到：开启后每天按签到时间自动打卡，关闭则只做消费券点亮（true 开 / false 关）\n消费券点亮：开启后打卡后自动做浏览任务点亮百亿补贴消费券，需先打开一次百亿补贴消费券页抓入口参数（true 开 / false 关）\n签到时间：cron 表达式，默认 0 8 * * * 即每天 08:00
 
 [Script]
-拼多多抓取CK = type=http-request, pattern=^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\/, argument=PDD_CAPTURE={{{获取CK}}}, timeout=10, engine=webview, script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/PDD_CheckIn.js
+拼多多抓取CK = type=http-request, pattern=^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\/, argument=PDD_CAPTURE={{{获取CK}}}, timeout=10, engine=webview, script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/PDD_CheckIn2.js
 
-拼多多打卡 = type=cron, cronexp="{{{签到时间}}}", argument=PDD_SIGN={{{自动签到}}}&PDD_LIGHT={{{消费券点亮}}}, wake-system=1, timeout=180, engine=webview, script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/PDD_CheckIn.js
+拼多多打卡 = type=cron, cronexp="{{{签到时间}}}", argument=PDD_SIGN={{{自动签到}}}&PDD_LIGHT={{{消费券点亮}}}, wake-system=1, timeout=180, engine=webview, script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/PDD_CheckIn2.js
 
-拼多多保活 = type=cron, cronexp="7 */6 * * *", argument=PDD_KEEPALIVE=true, wake-system=1, timeout=60, engine=webview, script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/PDD_CheckIn.js
+拼多多保活 = type=cron, cronexp="7 */6 * * *", argument=PDD_KEEPALIVE=true, wake-system=1, timeout=60, engine=webview, script-path=https://raw.githubusercontent.com/Juziiz/JuziiLab/main/surge/PDD_CheckIn2.js
 
 [MITM]
 hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
